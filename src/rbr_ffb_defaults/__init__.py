@@ -1,5 +1,7 @@
 import re
+import csv
 import shutil
+import subprocess
 import tkinter as tk
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +31,35 @@ OVERWRITE = True  # False = only fill in empty or missing values
 SURFACES = ("tarmac", "gravel", "snow")
 
 
+BLOCKING_PROCESSES = ("RSFLauncher", "RichardBurnsRally")
+
+
+def ensure_not_running():
+    """Raise if the launcher or the game is running, or if that can't be checked."""
+    try:
+        output = subprocess.run(
+            ["tasklist", "/fo", "csv", "/nh"],
+            capture_output=True, text=True, errors="replace", check=True, timeout=15,
+            stdin=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        ).stdout
+    except (OSError, subprocess.SubprocessError) as e:
+        raise RuntimeError(f"Could not check for running processes, so nothing was changed.\n\n{e}")
+
+    names = [row[0] for row in csv.reader(output.splitlines()) if row]
+    messagebox.showinfo("Processes", names)
+    running = sorted({
+        name for name in names
+        if any(p.lower() in name.lower() for p in BLOCKING_PROCESSES)
+    })
+    if running:
+        raise RuntimeError(
+            "Please close the following first and try again:\n\n"
+            + "\n".join(running)
+            + "\n\nNo files were changed."
+        )
+
+
 def apply_default(section, value):
     for surface in SURFACES:
         key = f"forcefeedbacksensitivity{surface}"
@@ -47,6 +78,8 @@ def apply_default(section, value):
 
 
 def update_file(loc, factor):
+    ensure_not_running()
+
     with open(loc, "r") as file:
         data = file.read()
 
@@ -73,6 +106,86 @@ def update_file(loc, factor):
         file.write(new_data)
 
     return f"File updated, backup saved to:\n{backup}"
+
+
+def restore_file(loc, backup):
+    ensure_not_running()
+
+    message = f"Restored {Path(backup).name}"
+
+    # keep the current file, so a restore can be undone as well
+    if loc.is_file():
+        current = f"{loc}.{datetime.now():%Y%m%d_%H%M%S_%f}.bak"
+        shutil.copy2(loc, current)
+        message += f"\n\nThe previous file was saved to:\n{current}"
+
+    shutil.copyfile(backup, loc)
+    return message
+
+
+def find_backups(folder):
+    """Return [(label, path)] of backups made by this tool, newest first."""
+    pattern = re.compile(rf"{re.escape(INI_NAME)}\.(\d{{8}}_\d{{6}})(?:_(\d{{6}}))?\.bak")
+    found = []
+    if not folder.is_dir():
+        return found
+
+    for path in folder.iterdir():
+        match = pattern.fullmatch(path.name)
+        if not match or not path.is_file():
+            continue
+        try:
+            date = datetime.strptime(match.group(1), "%Y%m%d_%H%M%S")
+        except ValueError:
+            continue
+        date = date.replace(microsecond=int(match.group(2) or 0))
+        found.append((date, path))
+
+    found.sort(reverse=True)
+    return [(f"{date:%d.%m.%Y  %H:%M:%S}", path) for date, path in found]
+
+
+def pick_backup(root, backups):
+    """Show a list of backups, return the chosen path or None."""
+    dialog = tk.Toplevel(root)
+    dialog.title("Restore Backup")
+    dialog.resizable(False, False)
+    dialog.transient(root)
+
+    frame = ttk.Frame(dialog, padding=12)
+    frame.grid()
+
+    ttk.Label(frame, text="Choose a backup (newest first)").grid(row=0, column=0, columnspan=3, sticky="w")
+    listbox = tk.Listbox(frame, width=32, height=10, exportselection=False)
+    listbox.grid(row=1, column=0, columnspan=2, pady=(6, 0))
+    scrollbar = ttk.Scrollbar(frame, command=listbox.yview)
+    scrollbar.grid(row=1, column=2, sticky="ns", pady=(6, 0))
+    listbox.configure(yscrollcommand=scrollbar.set)
+    listbox.insert("end", *(label for label, _ in backups))
+    listbox.selection_set(0)
+
+    chosen = None
+
+    def confirm(*_):
+        nonlocal chosen
+        selection = listbox.curselection()
+        if selection:
+            chosen = backups[selection[0]][1]
+            dialog.destroy()
+
+    ttk.Button(frame, text="Restore", command=confirm).grid(row=2, column=0, sticky="we", pady=(12, 0))
+    ttk.Button(frame, text="Cancel", command=dialog.destroy).grid(
+        row=2, column=1, columnspan=2, sticky="we", padx=(6, 0), pady=(12, 0)
+    )
+    listbox.bind("<Double-Button-1>", confirm)
+    dialog.bind("<Return>", confirm)
+    dialog.bind("<Escape>", lambda _: dialog.destroy())
+
+    dialog.wait_visibility()
+    dialog.grab_set()
+    listbox.focus_set()
+    root.wait_window(dialog)
+    return chosen
 
 
 def main():
@@ -107,6 +220,35 @@ def main():
 
         try:
             messagebox.showinfo("Done", update_file(loc, value))
+        except Exception as e:
+            messagebox.showerror("Error", f"{type(e).__name__}: {e}")
+
+    def restore():
+        # check before showing the list, restore_file checks again right before writing
+        try:
+            ensure_not_running()
+        except RuntimeError as e:
+            messagebox.showerror("Error", str(e))
+            return
+
+        folder = Path(directory.get())
+        backups = find_backups(folder)
+        if not backups:
+            messagebox.showerror("No backups", f"Could not find any backups of {INI_NAME} in:\n{directory.get()}")
+            return
+
+        path = pick_backup(root, backups)
+        if not path:
+            return
+
+        if not messagebox.askokcancel(
+            "Restore backup",
+            f"Replace {INI_NAME} with {Path(path).name}?\n\nA backup of the current file will be created first.",
+        ):
+            return
+
+        try:
+            messagebox.showinfo("Done", restore_file(folder / INI_NAME, path))
         except Exception as e:
             messagebox.showerror("Error", f"{type(e).__name__}: {e}")
 
@@ -154,8 +296,12 @@ def main():
         wraplength=360, justify="left",
     ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(6, 0))
 
-    ttk.Button(frame, text="Apply", command=apply).grid(
+    ttk.Button(frame, text="Create backup and apply", command=apply).grid(
         row=5, column=0, columnspan=2, sticky="we", pady=(16, 0)
+    )
+
+    ttk.Button(frame, text="Restore Backup", command=restore).grid(
+        row=6, column=0, columnspan=2, sticky="we", pady=(6, 0)
     )
 
     root.mainloop()
