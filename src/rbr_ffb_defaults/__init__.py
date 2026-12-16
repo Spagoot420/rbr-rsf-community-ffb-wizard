@@ -135,11 +135,32 @@ def apply_default(section, value):
     return section
 
 
+def new_entry(car_id, name, value):
+    lines = [
+        f"[car{car_id}]",
+        f"name={name}",
+        "rbrvr_seat0=",
+        "rbrvr_seat1=",
+        "rbrvr_seat2=",
+        "fulldashposition_2d=",
+        "fulldashposition_vr=",
+        "steeringrotation=",
+        "fmod_mastervolume=",
+        *(f"forcefeedbacksensitivity{surface}={value}" for surface in SURFACES),
+        "setuptarmac=",
+        "setupgravel=",
+        "setupsnow=",
+    ]
+    return "\n".join(lines)
+
+
 def update_file(loc, factor):
     with open(loc, "r") as file:
         data = file.read()
 
     sections = re.split(r"(?m)^(?=\[)", data)
+
+    found = set()
 
     for i, section in enumerate(sections):
         match = re.match(r"\[car(\d+)\]", section)
@@ -148,10 +169,21 @@ def update_file(loc, factor):
 
         car_id = str(int(match.group(1)))
         if car_id in BASELINE:
+            found.add(car_id)
             _, sensitivity = BASELINE[car_id]
             sections[i] = apply_default(section, round(sensitivity * factor))
 
     new_data = "".join(sections)
+
+    missing = [
+        new_entry(car_id, name, round(sensitivity * factor))
+        for car_id, (name, sensitivity) in BASELINE.items()
+        if car_id not in found
+    ]
+    if missing:
+        existing = new_data.rstrip()
+        blocks = [existing, *missing] if existing else missing
+        new_data = "\n\n".join(blocks) + "\n"
 
     if new_data == data:
         return "Nothing to change"
@@ -339,7 +371,9 @@ def main():
         text=(
             "Factor of 1 = our recommendation for a Moza R9. If your wheelbase has lower torque, "
             "reduce the factor and vice versa for stronger wheelbases. Keep in mind that RBRs FFB "
-            "sensitivity is NOT linear. A factor of 0.5 more than halves the strength of the felt feedback"
+            "sensitivity is NOT linear. A factor of 0.5 more than halves the strength of the felt feedback."
+            "You can change the factor while RBR is running, but keep in mind that the change is only applied when"
+            "starting a stage, not during a stage. If you are currently on a stage, you have to either finish it or retire first."
         ),
         wraplength=360, justify="left",
     ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(6, 0))
