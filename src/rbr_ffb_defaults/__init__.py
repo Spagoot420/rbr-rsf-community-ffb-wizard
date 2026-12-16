@@ -9,109 +9,109 @@ DEFAULT_DIR = "C:/Games/Richard Burns Rally"
 INI_NAME = "rallysimfans_personal.ini"
 
 # FFB sensitivity defaults per car (collected on a moza R9)
-# key of the dict = car id; value is the ffb sens
+# key = car id; value = (car name, ffb sens)
 BASELINE = {
-    "88":991,   # Ford Fiesta Rally3
-    "106":1200,   # Skoda Fabia RS Rally2
-    "46":205,   # Wartburg 353 W 460 GrpA
-    "74":568,   # Mazda 323 BF 4WD Turbo GrpA
-    "73":754,   # Lancia Delta HF 4WD GrpA
-    "108":754,   # Renault Clio Rally3
-    "92":1029,   # Ford Fiesta Mk VI S2000
-    "49":909,   # Mitsubishi Lancer Evo II GrpA
-    "84":480,   # Lancia Stratos HF Grp4
-    "91":1029,   # Abarth Grande Punto S2000
-    "100":287,   # Fiat 131 Abarth Grp4
-    "85":754,   # Peugeot 208 Rally4
-    "78":480,   # Ford Escort Mk II RS Grp4
-    "86":376,   # Peugeot 106 Rallye S20 GrpA
-    "27":376,   # Citroen C2 R2 Max
-    "20":699,   # Trabant P 800 RS GrpA
-    "83":689,   # Alpine A110 Rally RGT
-    "62":370,   # Aston Martin Vantage RGT
-    "72":391,   # Audi 200 quattro GrpA
-    "66":480,   # Audi quattro A1 GrpB
-    "67":480,   # Audi quattro A2 GrpB
-    "18":480,   # Audi quattro Grp4
-    "68":480,   # Audi Sport quattro GrpB
-    "99":718,   # BMW M1 GrpB
-    "87":535,   # BMW M3 E30 GrpA
-    "89":205,   # BMW M3 E36 GrpA
-    "54":689,   # Citroen C2 GT S1600
-    "69":1029,   # Citroen C3 R5
-    "14":1029,   # Citroen C3 WRC 2017
-    "12":1029,   # Citroen C4 WRC 2008
-    "25":205,   # Citroen DS3 R1
-    "32":689,   # Citroen DS3 R3-MAX
-    "51":1029,   # Citroen DS3 R5
-    "8":1029,   # Citroen DS3 WRC
-    "94":503,   # Citroen Xsara Kit Car
-    "40":370,   # Fiat 124 Abarth Rally RGT
-    "17":579,   # Fiat 126 Grp2
-    "97":689,   # Fiat Abarth 500 R3T
-    "43":535,   # Ford Escort Mk V RS Cosworth Grp
-    "71":754,   # Ford Fiesta Mk VIII R2
-    "28":376,   # Ford Fiesta R2
-    "37":1029,   # Ford Fiesta R5
-    "81":1124,   # Ford Fiesta Rally2
-    "109":991,   # Ford Fiesta rally3 evo
-    "80":754,   # Ford Fiesta Rally4
-    "9":1029,   # Ford Fiesta RS WRC 2014
-    "11":1029,   # Ford Fiesta WRC 2019
-    "55":1029,   # Ford Focus Mk II RS WRC 2006
-    "33":689,   # Honda Civic Type R(FN2) R3
-    "15":1029,   # Hyundai i20 Coupe WRC 2017
-    "76":1029,   # Hyundai i20 Coupe WRC 2020
-    "104":1029,   # Hyundai i20 Coupe WRC 2021
-    "102":1177,   # Hyundai i20 N Rally2
-    "38":1029,   # Hyundai i20 R5
-    "60":150,   # Lada Kalina RC2 GrpA
-    "41":205,   # Lada VFTS GrpB
-    "64":480,   # Lotus Exige S RGT
-    "101":1173,   # Mini JCW WRC
-    "24":754,   # Mitsubishi Lancer Evo IX N4
-    "48":754,   # Mitsubishi Lancer Evo IX R4
-    "56":754,   # Mitsubishi Lancer Evo X R4
-    "29":376,   # Opel ADAM R2
-    "19":205,   # Opel Ascona 400 Grp4
-    "65":370,   # Opel Manta 400 GrpB
-    "70":480,   # Peugeot 205 T16 GrpB
-    "90":1029,   # Peugeot 207 S2000 Evolution Plus
-    "30":376,   # Peugeot 208 R2
-    "103":1029,   # Peugeot 208 T16 R5
-    "95":503,   # Peugeot 306 Maxi Kit Car
-    "63":414,   # Porsche 911 GT3 RS (2007) RGT
-    "50":414,   # Porsche 911 GT3 RS (2010) RGT
-    "52":298,   # Porsche 911 SC 3.0 Grp4
-    "23":298,   # Porsche 911 SC RS GrpB
-    "44":370,   # Renault 5 GT Turbo GrpA
-    "21":480,   # Renault Clio 16S Williams GrpA
-    "34":689,   # Renault Clio III R3
-    "35":689,   # Renault Clio IV R3T
-    "93":754,   # Renault Clio Rally4
-    "96":754,   # Renault Clio Rally5
-    "26":376,   # Renault Twingo R1
-    "31":376,   # Renault Twingo R2 Evo
-    "79":205,   # Seat Leon Cupra R GrpN
-    "61":480,   # Skoda 130 LR GrpB
-    "58":480,   # Skoda 130 RS Grp2
-    "39":1029,   # Skoda Fabia R5
-    "42":1029,   # Skoda Fabia R5 evo
-    "98":1029,   # Skoda Fabia S2000 Evo 2
-    "82":1029,   # Skoda Fabia WRC 2006
-    "59":480,   # Skoda Favorit 136 L GrpA
-    "22":754,   # Subaru Impreza GC8 555 GrpA
-    "57":1029,   # Subaru Impreza GDA WRC2003 (S9)
-    "47":666,   # Subaru Impreza N14 N4
-    "36":666,   # Subaru Impreza N15 R4
-    "53":754,   # Toyota Celica 2000GT(ST185) GrpA
-    "77":617,   # Toyota Celica TCT (TA64) GrpB
-    "107":1122,   # Toyota GR Yaris Rally2
-    "16":1029,   # Toyota Yaris WRC 2018
-    "105":316,   # Volvo 240 Turbo GrpA
-    "75":187,   # VW Golf II GTI 16V GrpA
-    "45":1029,   # VW Polo GTI R5
-    "10":1029,   # VW Polo R WRC 2016
+    "88": ("Ford Fiesta Rally3", 991),
+    "106": ("Skoda Fabia RS Rally2", 1200),
+    "46": ("Wartburg 353 W 460 GrpA", 205),
+    "74": ("Mazda 323 BF 4WD Turbo GrpA", 568),
+    "73": ("Lancia Delta HF 4WD GrpA", 754),
+    "108": ("Renault Clio Rally3", 754),
+    "92": ("Ford Fiesta Mk VI S2000", 1029),
+    "49": ("Mitsubishi Lancer Evo II GrpA", 909),
+    "84": ("Lancia Stratos HF Grp4", 480),
+    "91": ("Abarth Grande Punto S2000", 1029),
+    "100": ("Fiat 131 Abarth Grp4", 287),
+    "85": ("Peugeot 208 Rally4", 754),
+    "78": ("Ford Escort Mk II RS Grp4", 480),
+    "86": ("Peugeot 106 Rallye S20 GrpA", 376),
+    "27": ("Citroen C2 R2 Max", 376),
+    "20": ("Trabant P 800 RS GrpA", 699),
+    "83": ("Alpine A110 Rally RGT", 689),
+    "62": ("Aston Martin Vantage RGT", 370),
+    "72": ("Audi 200 quattro GrpA", 391),
+    "66": ("Audi quattro A1 GrpB", 480),
+    "67": ("Audi quattro A2 GrpB", 480),
+    "18": ("Audi quattro Grp4", 480),
+    "68": ("Audi Sport quattro GrpB", 480),
+    "99": ("BMW M1 GrpB", 718),
+    "87": ("BMW M3 E30 GrpA", 535),
+    "89": ("BMW M3 E36 GrpA", 205),
+    "54": ("Citroen C2 GT S1600", 689),
+    "69": ("Citroen C3 R5", 1029),
+    "14": ("Citroen C3 WRC 2017", 1029),
+    "12": ("Citroen C4 WRC 2008", 1029),
+    "25": ("Citroen DS3 R1", 205),
+    "32": ("Citroen DS3 R3-MAX", 689),
+    "51": ("Citroen DS3 R5", 1029),
+    "8": ("Citroen DS3 WRC", 1029),
+    "94": ("Citroen Xsara Kit Car", 503),
+    "40": ("Fiat 124 Abarth Rally RGT", 370),
+    "17": ("Fiat 126 Grp2", 579),
+    "97": ("Fiat Abarth 500 R3T", 689),
+    "43": ("Ford Escort Mk V RS Cosworth Grp", 535),
+    "71": ("Ford Fiesta Mk VIII R2", 754),
+    "28": ("Ford Fiesta R2", 376),
+    "37": ("Ford Fiesta R5", 1029),
+    "81": ("Ford Fiesta Rally2", 1124),
+    "109": ("Ford Fiesta rally3 evo", 991),
+    "80": ("Ford Fiesta Rally4", 754),
+    "9": ("Ford Fiesta RS WRC 2014", 1029),
+    "11": ("Ford Fiesta WRC 2019", 1029),
+    "55": ("Ford Focus Mk II RS WRC 2006", 1029),
+    "33": ("Honda Civic Type R(FN2) R3", 689),
+    "15": ("Hyundai i20 Coupe WRC 2017", 1029),
+    "76": ("Hyundai i20 Coupe WRC 2020", 1029),
+    "104": ("Hyundai i20 Coupe WRC 2021", 1029),
+    "102": ("Hyundai i20 N Rally2", 1177),
+    "38": ("Hyundai i20 R5", 1029),
+    "60": ("Lada Kalina RC2 GrpA", 150),
+    "41": ("Lada VFTS GrpB", 205),
+    "64": ("Lotus Exige S RGT", 480),
+    "101": ("Mini JCW WRC", 1173),
+    "24": ("Mitsubishi Lancer Evo IX N4", 754),
+    "48": ("Mitsubishi Lancer Evo IX R4", 754),
+    "56": ("Mitsubishi Lancer Evo X R4", 754),
+    "29": ("Opel ADAM R2", 376),
+    "19": ("Opel Ascona 400 Grp4", 205),
+    "65": ("Opel Manta 400 GrpB", 370),
+    "70": ("Peugeot 205 T16 GrpB", 480),
+    "90": ("Peugeot 207 S2000 Evolution Plus", 1029),
+    "30": ("Peugeot 208 R2", 376),
+    "103": ("Peugeot 208 T16 R5", 1029),
+    "95": ("Peugeot 306 Maxi Kit Car", 503),
+    "63": ("Porsche 911 GT3 RS (2007) RGT", 414),
+    "50": ("Porsche 911 GT3 RS (2010) RGT", 414),
+    "52": ("Porsche 911 SC 3.0 Grp4", 298),
+    "23": ("Porsche 911 SC RS GrpB", 298),
+    "44": ("Renault 5 GT Turbo GrpA", 370),
+    "21": ("Renault Clio 16S Williams GrpA", 480),
+    "34": ("Renault Clio III R3", 689),
+    "35": ("Renault Clio IV R3T", 689),
+    "93": ("Renault Clio Rally4", 754),
+    "96": ("Renault Clio Rally5", 754),
+    "26": ("Renault Twingo R1", 376),
+    "31": ("Renault Twingo R2 Evo", 376),
+    "79": ("Seat Leon Cupra R GrpN", 205),
+    "61": ("Skoda 130 LR GrpB", 480),
+    "58": ("Skoda 130 RS Grp2", 480),
+    "39": ("Skoda Fabia R5", 1029),
+    "42": ("Skoda Fabia R5 evo", 1029),
+    "98": ("Skoda Fabia S2000 Evo 2", 1029),
+    "82": ("Skoda Fabia WRC 2006", 1029),
+    "59": ("Skoda Favorit 136 L GrpA", 480),
+    "22": ("Subaru Impreza GC8 555 GrpA", 754),
+    "57": ("Subaru Impreza GDA WRC2003 (S9)", 1029),
+    "47": ("Subaru Impreza N14 N4", 666),
+    "36": ("Subaru Impreza N15 R4", 666),
+    "53": ("Toyota Celica 2000GT(ST185) GrpA", 754),
+    "77": ("Toyota Celica TCT (TA64) GrpB", 617),
+    "107": ("Toyota GR Yaris Rally2", 1122),
+    "16": ("Toyota Yaris WRC 2018", 1029),
+    "105": ("Volvo 240 Turbo GrpA", 316),
+    "75": ("VW Golf II GTI 16V GrpA", 187),
+    "45": ("VW Polo GTI R5", 1029),
+    "10": ("VW Polo R WRC 2016", 1029),
 }
 
 OVERWRITE = True  # False = only fill in empty or missing values
@@ -148,7 +148,8 @@ def update_file(loc, factor):
 
         car_id = str(int(match.group(1)))
         if car_id in BASELINE:
-            sections[i] = apply_default(section, round(BASELINE[car_id] * factor))
+            _, sensitivity = BASELINE[car_id]
+            sections[i] = apply_default(section, round(sensitivity * factor))
 
     new_data = "".join(sections)
 
